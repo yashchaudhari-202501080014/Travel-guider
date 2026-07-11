@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelGenie AI — Your Intelligent Travel Companion</title>
+  <meta name="description" content="Plan your dream trips with TravelGenie AI, powered by IBM watsonx Orchestrate. Discover destinations, manage budgets, and get personalised itineraries." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-logo">
+      <div class="logo-icon">✈</div>
+      <span class="logo-text">TravelGenie<span class="logo-accent"> AI</span></span>
+    </div>
+
+    <nav class="sidebar-nav" role="navigation">
+      <ul>
+        <li><a href="#home"        class="nav-link active" data-section="home">
+          <span class="nav-icon">🏠</span><span class="nav-label">Home</span></a></li>
+        <li><a href="#explore"     class="nav-link" data-section="explore">
+          <span class="nav-icon">🌍</span><span class="nav-label">Explore</span></a></li>
+        <li><a href="#my-trips"    class="nav-link" data-section="my-trips">
+          <span class="nav-icon">🗺️</span><span class="nav-label">My Trips</span></a></li>
+        <li><a href="#saved-trips" class="nav-link" data-section="saved-trips">
+          <span class="nav-icon">❤️</span><span class="nav-label">Saved Trips</span></a></li>
+        <li><a href="#ai-chat"     class="nav-link" data-section="ai-chat">
+          <span class="nav-icon">🤖</span><span class="nav-label">AI Chat</span></a></li>
+        <li><a href="#budget"      class="nav-link" data-section="budget">
+          <span class="nav-icon">💰</span><span class="nav-label">Budget Planner</span></a></li>
+        <li><a href="#weather"     class="nav-link" data-section="weather">
+          <span class="nav-icon">🌤️</span><span class="nav-label">Weather</span></a></li>
+        <li><a href="#settings"    class="nav-link" data-section="settings">
+          <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+        <span class="theme-label" id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════ MOBILE TOPBAR ═══════════════════ -->
+  <header class="topbar" role="banner">
+    <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topbar-logo">
+      <span class="logo-icon">✈</span>
+      TravelGenie<span class="logo-accent"> AI</span>
+    </div>
+    <button class="theme-toggle-mobile" id="themeToggleMobile" aria-label="Toggle theme">
+      <span id="themeIconMobile">🌙</span>
+    </button>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ══════════ SECTION: HOME ══════════ -->
+    <section id="home" class="section active" aria-labelledby="home-heading">
+
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+          <div class="hero-badge">✨ Powered by IBM watsonx Orchestrate</div>
+          <h1 id="home-heading" class="hero-title">
+            Your Dream Trip<br/>
+            <span class="gradient-text">Planned by AI</span>
+          </h1>
+          <p class="hero-subtitle">
+            Describe your perfect getaway and let TravelGenie AI craft a personalised
+            itinerary — flights, hotels, experiences, and budgets all in one place.
+          </p>
+          <!-- Hero Search -->
+          <div class="hero-search" role="search">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                id="heroSearch"
+                class="search-input"
+                placeholder="Where do you want to go? (e.g. 7 days in Italy…)"
+                aria-label="Search destinations"
+                autocomplete="off"
+              />
+            </div>
+            <button class="btn-primary search-btn" id="heroSearchBtn" aria-label="Search destinations">
+              Explore Now
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><strong>150+</strong><span>Destinations</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><strong>50k+</strong><span>Trips Planned</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><strong>4.9★</strong><span>User Rating</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card floating-card card-1">
+            <div class="fc-flag">🗾</div>
+            <div class="fc-info"><strong>Tokyo, Japan</strong><span>7-day itinerary</span></div>
+          </div>
+          <div class="hero-card floating-card card-2">
+            <div class="fc-flag">🏝️</div>
+            <div class="fc-info"><strong>Bali, Indonesia</strong><span>Budget trip</span></div>
+          </div>
+          <div class="hero-card floating-card card-3">
+            <div class="fc-flag">🗺️</div>
+            <div class="fc-info"><strong>Europe Tour</strong><span>15 days</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Destinations -->
+      <div class="section-block" id="explore">
+        <div class="section-header">
+          <h2>Popular Destinations</h2>
+          <button class="btn-outline" id="viewAllPopular">View All</button>
+        </div>
+        <div class="destinations-grid" id="popularGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- Trending Destinations -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2>🔥 Trending This Season</h2>
+        </div>
+        <div class="trending-scroll" id="trendingScroll">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <!-- Travel Tips -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2>✈️ Travel Tips</h2>
+        </div>
+        <div class="tips-grid" id="tipsGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════ SECTION: MY TRIPS (DASHBOARD) ══════════ -->
+    <section id="my-trips" class="section" aria-labelledby="trips-heading">
+      <div class="section-header">
+        <h2 id="trips-heading">🗺️ Trip Planner Dashboard</h2>
+        <button class="btn-primary" id="newTripBtn">+ New Trip</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Trip Summary Cards -->
+        <div class="glass-card stat-card">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-data"><span class="stat-num" id="totalTrips">0</span><span class="stat-desc">Total Trips</span></div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-data"><span class="stat-num" id="completedTrips">0</span><span class="stat-desc">Completed</span></div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-data"><span class="stat-num" id="upcomingTrips">0</span><span class="stat-desc">Upcoming</span></div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon">💸</div>
+          <div class="stat-data"><span class="stat-num" id="totalSpent">$0</span><span class="stat-desc">Total Spent</span></div>
+        </div>
+      </div>
+
+      <!-- Trip Creator Modal Trigger -->
+      <div class="glass-card trip-planner-form" id="tripPlannerForm" style="display:none">
+        <h3>Plan a New Trip</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tripDest">Destination</label>
+            <input type="text" id="tripDest" placeholder="e.g. Paris, France" />
+          </div>
+          <div class="form-group">
+            <label for="tripDates">Travel Dates</label>
+            <input type="date" id="tripDates" />
+          </div>
+          <div class="form-group">
+            <label for="tripDuration">Duration (days)</label>
+            <input type="number" id="tripDuration" min="1" max="365" placeholder="7" />
+          </div>
+          <div class="form-group">
+            <label for="tripBudget">Budget (USD)</label>
+            <input type="number" id="tripBudget" min="0" placeholder="2000" />
+          </div>
+          <div class="form-group full-width">
+            <label for="tripNotes">Notes</label>
+            <textarea id="tripNotes" rows="3" placeholder="Family trip, vegetarian food, beach activities…"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-outline" id="cancelTripBtn">Cancel</button>
+          <button class="btn-primary" id="saveTripBtn">Save Trip</button>
+        </div>
+      </div>
+
+      <!-- Trips List -->
+      <div class="trips-list" id="tripsList"></div>
+
+    </section>
+
+    <!-- ══════════ SECTION: SAVED TRIPS ══════════ -->
+    <section id="saved-trips" class="section" aria-labelledby="saved-heading">
+      <div class="section-header">
+        <h2 id="saved-heading">❤️ Saved Trips</h2>
+        <span class="badge" id="savedCount">0 saved</span>
+      </div>
+      <div class="saved-trips-grid" id="savedTripsGrid">
+        <div class="empty-state">
+          <div class="empty-icon">🗂️</div>
+          <p>No saved trips yet.<br/>Explore destinations and tap ❤️ to save them.</p>
+          <button class="btn-primary" data-goto="home">Start Exploring</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SECTION: AI CHAT ══════════ -->
+    <section id="ai-chat" class="section" aria-labelledby="chat-heading">
+      <div class="section-header">
+        <h2 id="chat-heading">🤖 AI Travel Assistant</h2>
+        <span class="powered-badge">Powered by IBM watsonx Orchestrate</span>
+      </div>
+
+      <div class="chat-layout">
+
+        <!-- Quick Prompts Sidebar -->
+        <aside class="quick-prompts-panel" aria-label="Quick prompt suggestions">
+          <h3>Quick Prompts</h3>
+          <p class="qp-hint">Click a prompt to send it to the AI assistant instantly.</p>
+          <div class="quick-prompts-list" id="quickPromptsList">
+            <!-- Populated by script.js -->
+          </div>
+        </aside>
+
+        <!-- IBM watsonx Orchestrate Widget Mount -->
+        <div class="chat-widget-wrap">
+          <div class="chat-widget-header">
+            <div class="chat-status-dot"></div>
+            <span>TravelGenie AI — watsonx Orchestrate</span>
+          </div>
+
+          <!--
+            ╔══════════════════════════════════════════════════════════════╗
+            ║  IBM watsonx Orchestrate Embedded Chat Widget                ║
+            ║  ─────────────────────────────────────────────────          ║
+            ║  Mount point: <div id="root"></div>                          ║
+            ║  The widget script tag (provided in your WxO deployment      ║
+            ║  settings) should be placed just before </body>.             ║
+            ║  Example:                                                     ║
+            ║    <script src="https://<your-wxo-instance>/widget.js"       ║
+            ║            id="watsonx-orchestrate-widget"                   ║
+            ║            data-integration-id="<your-integration-id>"       ║
+            ║            data-region="<your-region>">                      ║
+            ║    </script>                                                  ║
+            ╚══════════════════════════════════════════════════════════════╝
+          -->
+          <div id="root" class="wxo-widget-root" role="region" aria-label="IBM watsonx Orchestrate Chat Widget"></div>
+
+          <div class="chat-widget-overlay" id="chatWidgetOverlay">
+            <div class="overlay-icon">🤖</div>
+            <h3>IBM watsonx Orchestrate</h3>
+            <p>Mount your embedded chat widget above by pasting your <strong>watsonx Orchestrate</strong> widget script tag just before <code>&lt;/body&gt;</code>.</p>
+            <p class="overlay-hint">See <code>README.md</code> for full integration steps.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ SECTION: BUDGET PLANNER ══════════ -->
+    <section id="budget" class="section" aria-labelledby="budget-heading">
+      <div class="section-header">
+        <h2 id="budget-heading">💰 Budget Planner</h2>
+      </div>
+
+      <div class="budget-layout">
+        <div class="glass-card budget-input-card">
+          <h3>Plan Your Budget</h3>
+          <div class="form-group">
+            <label for="budgetDest">Destination</label>
+            <input type="text" id="budgetDest" placeholder="e.g. Barcelona" />
+          </div>
+          <div class="form-group">
+            <label for="budgetDays">Number of Days</label>
+            <input type="number" id="budgetDays" min="1" value="7" />
+          </div>
+          <div class="form-group">
+            <label for="budgetTotal">Total Budget (USD)</label>
+            <input type="number" id="budgetTotal" min="0" value="3000" />
+          </div>
+          <div class="form-group">
+            <label for="budgetTravellers">Travellers</label>
+            <input type="number" id="budgetTravellers" min="1" value="2" />
+          </div>
+          <button class="btn-primary full-width" id="calcBudgetBtn">Calculate Budget</button>
+        </div>
+
+        <div class="budget-result-panel" id="budgetResultPanel">
+          <div class="glass-card">
+            <h3>Budget Breakdown</h3>
+            <div class="budget-chart-wrap">
+              <svg id="budgetPie" viewBox="0 0 200 200" aria-label="Budget pie chart"></svg>
+              <div class="budget-legend" id="budgetLegend"></div>
+            </div>
+          </div>
+          <div class="glass-card budget-per-day">
+            <div class="budget-summary-row">
+              <span>Per Day</span><strong id="perDayAmt">—</strong>
+            </div>
+            <div class="budget-summary-row">
+              <span>Per Person</span><strong id="perPersonAmt">—</strong>
+            </div>
+            <div class="budget-summary-row highlight">
+              <span>Total</span><strong id="totalBudgetAmt">—</strong>
+            </div>
+          </div>
+          <div class="glass-card tips-card" id="budgetTipsCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SECTION: WEATHER ══════════ -->
+    <section id="weather" class="section" aria-labelledby="weather-heading">
+      <div class="section-header">
+        <h2 id="weather-heading">🌤️ Weather Planner</h2>
+      </div>
+
+      <div class="glass-card weather-search-card">
+        <div class="form-inline">
+          <input type="text" id="weatherCity" placeholder="Enter city (e.g. Tokyo)" class="input-lg" />
+          <button class="btn-primary" id="weatherSearchBtn">Check Weather</button>
+        </div>
+      </div>
+
+      <div class="weather-display" id="weatherDisplay">
+        <div class="empty-state">
+          <div class="empty-icon">🌍</div>
+          <p>Enter a destination above to see a weather overview placeholder.<br/>
+          Connect a live Weather API key in <code>script.js</code> for real-time data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SECTION: SETTINGS ══════════ -->
+    <section id="settings" class="section" aria-labelledby="settings-heading">
+      <div class="section-header">
+        <h2 id="settings-heading">⚙️ Settings</h2>
+      </div>
+
+      <div class="settings-grid">
+        <div class="glass-card settings-card">
+          <h3>Appearance</h3>
+          <div class="settings-row">
+            <div>
+              <strong>Theme</strong>
+              <p>Choose between dark and light mode.</p>
+            </div>
+            <label class="toggle-switch" aria-label="Toggle theme">
+              <input type="checkbox" id="settingsThemeToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div>
+              <strong>Animations</strong>
+              <p>Enable smooth transitions and effects.</p>
+            </div>
+            <label class="toggle-switch" aria-label="Toggle animations">
+              <input type="checkbox" id="settingsAnimToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="glass-card settings-card">
+          <h3>Currency &amp; Units</h3>
+          <div class="settings-row">
+            <div>
+              <strong>Currency</strong>
+              <p>Default currency for budget calculations.</p>
+            </div>
+            <select id="currencySelect" class="settings-select" aria-label="Select currency">
+              <option value="USD">USD $</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="JPY">JPY ¥</option>
+              <option value="INR">INR ₹</option>
+              <option value="AUD">AUD A$</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div>
+              <strong>Distance Unit</strong>
+              <p>Kilometres or miles for distances.</p>
+            </div>
+            <select id="distanceSelect" class="settings-select" aria-label="Select distance unit">
+              <option value="km">Kilometres (km)</option>
+              <option value="mi">Miles (mi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="glass-card settings-card">
+          <h3>Data &amp; Privacy</h3>
+          <div class="settings-row">
+            <div>
+              <strong>Local Storage</strong>
+              <p>All trip data is stored locally in your browser.</p>
+            </div>
+            <span class="badge-green">Active</span>
+          </div>
+          <div class="settings-row">
+            <div>
+              <strong>Clear All Data</strong>
+              <p>Permanently delete trips and preferences.</p>
+            </div>
+            <button class="btn-danger" id="clearDataBtn">Clear Data</button>
+          </div>
+        </div>
+
+        <div class="glass-card settings-card">
+          <h3>About</h3>
+          <p>TravelGenie AI v1.0.0<br/>
+          Frontend powered by vanilla HTML, CSS &amp; JavaScript.<br/>
+          AI powered by <strong>IBM watsonx Orchestrate</strong>.<br/>
+          All trip data is stored locally — no backend required.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo"><span>✈</span> TravelGenie AI</div>
+        <p>Your intelligent travel companion, powered by IBM watsonx Orchestrate.<br/>Plan smarter. Travel better.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home" data-section="home">Home</a></li>
+          <li><a href="#explore" data-section="home">Explore</a></li>
+          <li><a href="#my-trips" data-section="my-trips">My Trips</a></li>
+          <li><a href="#ai-chat" data-section="ai-chat">AI Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="#budget" data-section="budget">Budget Planner</a></li>
+          <li><a href="#weather" data-section="weather">Weather</a></li>
+          <li><a href="#saved-trips" data-section="saved-trips">Saved Trips</a></li>
+          <li><a href="#settings" data-section="settings">Settings</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Powered By</h4>
+        <ul>
+          <li><a href="https://www.ibm.com/products/watsonx-orchestrate" target="_blank" rel="noopener noreferrer">IBM watsonx Orchestrate</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 TravelGenie AI. Built with ❤️ using IBM watsonx Orchestrate.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ TOAST CONTAINER ═══════════════════ -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- ═══════════════════ CONFIRM MODAL ═══════════════════ -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box glass-card">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalMessage">Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn-outline" id="modalCancel">Cancel</button>
+        <button class="btn-danger" id="modalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       IBM watsonx Orchestrate — Embedded Chat Widget
+       Your real deployment credentials are wired in below.
+       The widget mounts inside <div id="root"> in the AI Chat section.
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID:    "1b8e29a7fdb24447afec6508b9cc5d8d_6261f9eb-8ddc-4d1c-bfc9-1a4216f53e83",
+      hostURL:            "https://us-south.watson-orchestrate.cloud.ibm.com",
+      rootElementID:      "root",
+      deploymentPlatform: "ibmcloud",
+      crn: "crn:v1:bluemix:public:watsonx-orchestrate:us-south:a/1b8e29a7fdb24447afec6508b9cc5d8d:6261f9eb-8ddc-4d1c-bfc9-1a4216f53e83::",
+      chatOptions: {
+        agentId:            "fdca923b-9fcf-481b-bec6-a0fa38b58279",
+        agentEnvironmentId: "2ddf6e43-c041-4d3b-a404-d00fe6dbbf02"
+      }
+    };
+
+    setTimeout(function () {
+      var script = document.createElement('script');
+      script.src = window.wxOConfiguration.hostURL + '/wxochat/wxoLoader.js?embed=true';
+      script.addEventListener('load', function () {
+        /* wxoLoader.init() starts the widget and mounts it into #root.
+           We store the instance globally so Quick Prompts can send messages. */
+        var instance = wxoLoader.init();
+        if (instance) {
+          window.wxoChatInstance = instance;
+        }
+      });
+      document.head.appendChild(script);
+    }, 0);
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
